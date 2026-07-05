@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav-logo">الورد المحمدي العماني</title>
+    <!-- Google Fonts لتجميل الخطوط العربية بشكل احترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- ربط ملف التنسيقات الخارجي الموحد -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <header>
+        <nav class="navbar">
+            <h1 class="nav-logo" data-i18n="nav-logo">الورد المحمدي العماني</h1>
+            <ul class="nav-links">
+                <li><a href="#intro" data-i18n="nav-intro">مقدمة</a></li>
+                <li><a href="#locations" data-i18n="nav-locations">القرى</a></li>
+                <li><a href="#extraction" data-i18n="nav-extraction">التقطير</a></li>
+                <li><a href="#uses" data-i18n="nav-uses">الاستعمالات</a></li>
+                <li><a href="#benefits" data-i18n="nav-benefits">الفوائد</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <!-- زر تبديل اللغة -->
+                <button id="lang-toggle" class="icon-btn" aria-label="تبديل اللغة">EN</button>
+                
+                <!-- زر تبديل الوضع الليلي -->
+                <button id="theme-toggle" class="icon-btn" aria-label="تبديل الوضع">
+                    <!-- أيقونة القمر تظهر في الوضع المضيء -->
+                    <svg class="theme-icon moon-icon" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <!-- أيقونة الشمس تظهر في الوضع المظلم -->
+                    <svg class="theme-icon sun-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 1. قسم البداية (Hero Section) -->
+    <section id="intro" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="hero-title">الورد المحمدي العماني</h1>
+            <p class="hero-desc" data-i18n="hero-desc">
+                يزدهر الورد المحمدي في مدرجات الجبل الأخضر العماني، ليروي قصة تراثية عطرة تتوارثها الأجيال.
+            </p>
+        </div>
+    </section>
+
+    <!-- 1.5. قسم التعريف (Definition Section) -->
+    <section id="definition" class="definition-section">
+        <div class="container">
+            <h2 class="title" data-i18n="def-title">ما هو الورد المحمدي؟</h2>
+            <div class="definition-content">
+                <p class="definition-text" data-i18n="def-text">
+                    في أعالي سلسلة جبال الحجر بسلطنة عُمان، وتحديداً في مدرجات "الجبل الأخضر" التي ترتفع لأكثر من 2000 متر عن سطح البحر، تتفتح أزهار <strong>الورد المحمدي العُماني</strong> في شهر أبريل. يتميز هذا الورد بلونه الزهري الجذاب ورائحته العطرية الفواحة التي تعكس برودة الطقس الجبلي ونقاء الهواء، ويُعد من أهم المحاصيل الزراعية والثقافية في المنطقة.
+                </p>
+                <div class="definition-img-wrapper">
+                    <img src="images/Screenshot_3.png" alt="الورد المحمدي العُماني" class="definition-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. قسم أشهر قرى زراعته (Locations Section) -->
+    <section id="locations" class="locations-section">
+        <div class="container">
+            <h2 class="title" data-i18n="loc-title">أشهر قرى زراعته</h2>
+            <div class="locations-grid">
+                <!-- قرية العين -->
+                <div class="location-card">
+                    <img src="images/Screenshot_7.png" alt="قرية العين" class="location-img">
+                    <div class="location-body">
+                        <h3 class="location-title" data-i18n="loc-1-title">قرية العين</h3>
+                        <p class="location-desc" data-i18n="loc-1-desc">تشتهر بمدرجاتها الزراعية الخلابة التي تكتسي باللون الوردي في موسم الحصاد.</p>
+                    </div>
+                </div>
+                <!-- قرية الشريجة -->
+                <div class="location-card">
+                    <img src="images/Screenshot_9.png" alt="قرية الشريجة" class="location-img">
+                    <div class="location-body">
+                        <h3 class="location-title" data-i18n="loc-2-title">قرية الشريجة</h3>
+                        <p class="location-desc" data-i18n="loc-2-desc">تتميز بكثافة مزارع الورد ومصانع التقطير التقليدية المنتشرة بين أزقتها.</p>
+                    </div>
+                </div>
+                <!-- قرية سيق -->
+                <div class="location-card">
+                    <img src="images/Screenshot_6.png" alt="قرية سيق" class="location-img">
+                    <div class="location-body">
+                        <h3 class="location-title" data-i18n="loc-3-title">قرية سيق</h3>
+                        <p class="location-desc" data-i18n="loc-3-desc">واحدة من أبرد مناطق الجبل، وتوفر بيئة مثالية لنمو شجيرات الورد بجودة عالية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قسم طريقة الاستخلاص (Extraction Section) -->
+    <section id="extraction" class="extraction-section">
+        <div class="container">
+            <h2 class="title" data-i18n="ext-title">طريقة الاستخلاص (التقطير)</h2>
+            <div class="extraction-steps">
+                <!-- الخطوة 1 -->
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong data-i18n="ext-1-title">القطاف الصباحي:</strong> <span data-i18n="ext-1-desc">يتم قطف الورود يدوياً في الصباح الباكر للحفاظ على الزيوت الطيارة.</span>
+                    </div>
+                </div>
+                <!-- الخطوة 2 -->
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong data-i18n="ext-2-title">التجهيز في البرمة:</strong> <span data-i18n="ext-2-desc">توضع الورود في أوانٍ فخارية (البرمة) مع الماء وتُغلق بإحكام.</span>
+                    </div>
+                </div>
+                <!-- الخطوة 3 -->
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong data-i18n="ext-3-title">التبخير والتكثيف:</strong> <span data-i18n="ext-3-desc">يُشعل الحطب تحت البرمة ليتصاعد البخار ويتكثف في وعاء "القرص".</span>
+                    </div>
+                </div>
+                <!-- الخطوة 4 -->
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <strong data-i18n="ext-4-title">التعتيق:</strong> <span data-i18n="ext-4-desc">يُترك ماء الورد في "الخرس" لأسابيع حتى يتعتق وتتركز رائحته.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم الاستعمالات (Uses Section) -->
+    <section id="uses" class="uses-section">
+        <div class="container">
+            <h2 class="title" data-i18n="use-title">استعمالاته في الثقافة العُمانية</h2>
+            <div class="uses-container">
+                <!-- الاستعمال 1 -->
+                <div class="use-row">
+                    <img src="images/Screenshot_10.png" alt="مرش ماء الورد" class="use-img">
+                    <div class="use-text">
+                        <h3 data-i18n="use-1-title">الضيافة (المرش)</h3>
+                        <p data-i18n="use-1-desc">يُستخدم ماء ورد الجبل الأخضر لرش الضيوف ترحيباً بهم في المناسبات والأعياد كرمز للكرم والأصالة العُمانية.</p>
+                    </div>
+                </div>
+                <!-- الاستعمال 2 -->
+                <div class="use-row">
+                    <img src="images/Screenshot_1.png" alt="الحلوى العمانية" class="use-img">
+                    <div class="use-text">
+                        <h3 data-i18n="use-2-title">الحلوى العُمانية</h3>
+                        <p data-i18n="use-2-desc">يُعد ماء الورد الجبلي المكون السري والأساسي الذي يمنح الحلوى العُمانية الشهيرة نكهتها الفريدة والمميزة.</p>
+                    </div>
+                </div>
+                <!-- الاستعمال 3 -->
+                <div class="use-row">
+                    <img src="images/Screenshot_4.png" alt="القهوة العمانية" class="use-img">
+                    <div class="use-text">
+                        <h3 data-i18n="use-3-title">القهوة والمشروبات</h3>
+                        <p data-i18n="use-3-desc">تُضاف قطرات من ماء الورد إلى القهوة العُمانية والشاي لمنحها نكهة عطرية مميزة ومريحة للأعصاب.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم الفوائد (Benefits Section) -->
+    <section id="benefits" class="benefits-section">
+        <div class="container">
+            <h2 class="title" data-i18n="ben-title">الفوائد الصحية لورد الجبل</h2>
+            <div class="benefits-container">
+                <div class="benefits-bubbles">
+                    <span class="bubble" data-i18n="ben-1">مهدئ فعال للأعصاب</span>
+                    <span class="bubble" data-i18n="ben-2">مزيل للتوتر والقلق</span>
+                    <span class="bubble" data-i18n="ben-3">يخفف آلام الصداع والشقيقة</span>
+                    <span class="bubble" data-i18n="ben-4">يحسن عملية الهضم</span>
+                    <span class="bubble" data-i18n="ben-5">ينظف البشرة وينقيها</span>
+                    <span class="bubble" data-i18n="ben-6">خافض لحرارة الجسم (كمادات)</span>
+                    <span class="bubble" data-i18n="ben-7">يمنح الوجه نضارة وإشراقة</span>
+                </div>
+                <img src="images/Screenshot_8.png" alt="فوائد ماء الورد" class="benefits-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل الموحد -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo" data-i18n="foot-logo">الورد <span>المحمدي</span></div>
+            <p class="footer-text" data-i18n="foot-text">ورد الجبل الأخضر: حكاية عطرٍ تعانق أصالة التراث.</p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/_CyberMC" target="_blank" aria-label="Instagram" class="instagram-link">
+                    <svg class="instagram-icon" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+            </div>
+            <div class="copyright" data-i18n="foot-copy">
+                 موقع الورد المحمدي | جميع الحقوق محفوظة لفريق _CyberMC
+            </div>
+        </div>
+    </footer>
+
+    <!-- ربط ملفات الجافا سكربت الخارجي الموحد -->
+    <script src="JS/translations.js"></script>
+    <script src="JS/script.js"></script>
+</body>
+</html>
