@@ -56,7 +56,7 @@ const translations = {
         "ben-7": "يمنح الوجه نضارة وإشراقة",
         
         // Footer
-        "foot-logo": "الورد <span>المحمدي</span>",
+        "foot-logo": "الورد المحمدي",
         "foot-text": "ورد الجبل الأخضر: حكاية عطرٍ تعانق أصالة التراث.",
         "foot-copy": "موقع الورد المحمدي | جميع الحقوق محفوظة لفريق _CyberMC",
     },
@@ -117,7 +117,7 @@ const translations = {
         "ben-7": "Gives the face freshness and radiance",
         
         // Footer
-        "foot-logo": "Damask <span>Rose</span>",
+        "foot-logo": "Damask Rose",
         "foot-text": "Jabal Akhdar Rose: A story of a perfume embracing the authenticity of heritage.",
         "foot-copy": "Damask Rose Website | All rights reserved to _CyberMC team",
     }

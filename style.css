@@ -1,6 +1,3 @@
-/* ==================================================
-   1. المتغيرات والسمات الأساسية (الورد المحمدي)
-   ================================================== */
 :root {
     --bg-color: #fdf8f5;
     --text-color: #3e2723;
@@ -28,19 +25,17 @@ body.dark-mode {
 }
 
 /* ==================================================
-   2. التنسيقات العامة والتهيئة الأساسية
+   1. التنسيقات العامة والتهيئة الأساسية
    ================================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
 }
-
 body {
     font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg-color);
@@ -49,7 +44,6 @@ body {
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
     overflow-x: hidden;
 }
-
 .container {
     width: 90%;
     max-width: 1200px;
@@ -57,28 +51,8 @@ body {
     padding: 0 15px;
 }
 
-/* توحيد العناوين الرئيسية للأقسام */
-.title {
-    text-align: center;
-    color: var(--primary-color);
-    font-size: 2.2rem;
-    margin-bottom: 50px;
-    position: relative;
-    font-weight: 700;
-}
-
-.title::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 3px;
-    background-color: var(--secondary-color);
-    margin: 15px auto 0;
-    border-radius: 2px;
-}
-
 /* ==================================================
-   3. شريط التنقل (Navbar)
+   2. شريط التنقل (Navbar)
    ================================================== */
 header {
     position: fixed;
@@ -94,12 +68,10 @@ header {
     transform: translateY(0);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, border-color 0.3s;
 }
-
 header.header-hidden {
     transform: translateY(-100%);
     box-shadow: none;
 }
-
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -108,19 +80,16 @@ header.header-hidden {
     margin: 0 auto;
     padding: 15px 20px;
 }
-
 .nav-logo {
     color: var(--primary-color);
     font-size: 1.5rem;
     font-weight: 700;
 }
-
 .nav-links {
     list-style: none;
     display: flex;
     gap: 20px;
 }
-
 .nav-links a {
     text-decoration: none;
     color: var(--text-color);
@@ -129,19 +98,15 @@ header.header-hidden {
     padding: 6px 12px;
     border-radius: 8px;
 }
-
 .nav-links a:hover, .nav-links a.active {
     color: var(--primary-color);
     background-color: rgba(229, 115, 115, 0.1);
 }
-
-/* أزرار الإجراءات (الوضع الليلي، واللغة) */
 .nav-actions {
     display: flex;
     align-items: center;
     gap: 10px;
 }
-
 .icon-btn {
     background: var(--card-bg);
     color: var(--text-color);
@@ -160,14 +125,12 @@ header.header-hidden {
     font-size: 0.95rem;
     font-family: inherit;
 }
-
 .icon-btn:hover {
     background: var(--primary-color);
     color: #fff;
     border-color: var(--primary-color);
     transform: scale(1.1);
 }
-
 .theme-icon {
     width: 20px;
     height: 20px;
@@ -177,10 +140,77 @@ header.header-hidden {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-
 .sun-icon { display: none; }
 body.dark-mode .sun-icon { display: block; }
 body.dark-mode .moon-icon { display: none; }
+
+/* ==================================================
+   3. نافذة عرض الصور(Lightbox)
+================================================== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.overlay.active {
+    display: flex; 
+}
+.overlay-content-wrapper {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    max-width: 85%;
+    animation: zoomIn 0.3s ease;
+}
+.overlay-content {
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.overlay-title {
+    color: var(--primary-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.overlay-desc {
+    color: #FDF8F5;
+    opacity: 0.85;
+    font-size: 1.1rem;
+    max-width: 600px;
+    line-height: 1.6;
+}
+.close-btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 2001;
+}
+.close-btn:hover {
+    color: var(--primary-color);
+}
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
 
 /* ==================================================
    4. الأقسام الرئيسية
@@ -189,7 +219,9 @@ section {
     padding: 120px 0 60px;
 }
 
-/* قسم البداية (Hero) */
+/* ==================================================
+   5. قسم البداية (Hero Section)
+   ================================================== */
 .hero-section {
     position: relative;
     height: 80vh;
@@ -204,7 +236,6 @@ section {
     background-repeat: no-repeat;
     margin-top: 95px;
 }
-
 .hero-overlay {
     position: absolute;
     top: 0;
@@ -214,7 +245,6 @@ section {
     background: linear-gradient(135deg, rgba(45, 39, 30, 0.75), rgba(18, 17, 15, 0.65));
     z-index: 1;
 }
-
 .hero-content {
     position: relative;
     z-index: 2;
@@ -228,25 +258,32 @@ section {
     border-radius: var(--border-radius);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
 }
-
 .hero-title {
     font-size: 2.2rem;
     font-weight: 800;
     margin-bottom: 20px;
-    color: #fff;
+    color: var(--primary-color);
 }
-
 .hero-desc {
     font-size: 1.1rem;
 }
 
-/* قسم التعريف */
+/* ==================================================
+   6. قسم التعريف (Definition Section)
+   ================================================== */
+.definition-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+    font-weight: 700;
+}
 .definition-content {
     max-width: 800px;
     margin: 0 auto;
     text-align: center;
 }
-
 .definition-text {
     font-size: 1.1rem;
     opacity: 0.85;
@@ -258,7 +295,6 @@ section {
     justify-content: center;
     margin-top: 30px;
 }
-
 .definition-img {
     width: 100%;
     max-width: 800px;
@@ -266,16 +302,30 @@ section {
     object-fit: cover;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.definition-img:hover {
+    transform: scale(1.02);
 }
 
-/* قسم القرى */
+/* ==================================================
+   7. قسم القرى (Locations Section)
+   ================================================== */
+.location-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+    font-weight: 700;
+}
 .locations-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 30px;
     justify-content: center;
 }
-
 .location-card {
     background-color: var(--card-bg);
     border-radius: var(--border-radius);
@@ -284,41 +334,46 @@ section {
     transition: var(--transition);
     border: 1px solid rgba(141, 110, 99, 0.05);
 }
-
 .location-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
-
 .location-img {
     width: 100%;
     height: 180px;
     object-fit: cover;
     transition: var(--transition);
+    cursor: pointer;
 }
-
 .location-card:hover .location-img {
     transform: scale(1.03);
 }
-
 .location-body {
     padding: 20px;
     text-align: center;
 }
-
-.location-title {
+.location-title2 {
     color: var(--primary-color);
     font-size: 1.3rem;
     font-weight: 700;
     margin-bottom: 10px;
 }
-
 .location-desc {
     font-size: 0.95rem;
     opacity: 0.9;
 }
 
-/* قسم الاستخلاص */
+/* ==================================================
+   8. قسم الاستخلاص (Extraction Section)
+   ================================================== */
+.extraction-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+    font-weight: 700;
+}
 .extraction-steps {
     display: flex;
     flex-direction: column;
@@ -326,7 +381,6 @@ section {
     max-width: 800px;
     margin: 0 auto;
 }
-
 .step-card {
     display: flex;
     align-items: center;
@@ -338,12 +392,10 @@ section {
     transition: var(--transition);
     border: 1px solid rgba(141, 110, 99, 0.03);
 }
-
 .step-card:hover {
     transform: translateX(-5px);
     box-shadow: 0 15px 25px rgba(0, 0, 0, 0.07);
 }
-
 .step-number {
     background-color: var(--secondary-color);
     color: white;
@@ -357,19 +409,27 @@ section {
     border-radius: 50%;
     flex-shrink: 0;
 }
-
 .step-content {
     flex: 1;
     font-size: 1.1rem;
 }
 
-/* قسم الاستعمالات */
+/* ==================================================
+   9. قسم الاستعمالات (Uses Section)
+   ================================================== */
+.uses-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+    font-weight: 700;
+}
 .uses-container {
     display: flex;
     flex-direction: column;
     gap: 40px;
 }
-
 .use-row {
     display: flex;
     align-items: center;
@@ -378,12 +438,7 @@ section {
     padding: 30px;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
-    transition: var(--transition);
     border: 1px solid rgba(141, 110, 99, 0.03);
-}
-
-.use-row:hover {
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
 }
 
 .use-img {
@@ -393,9 +448,10 @@ section {
     object-fit: cover;
     border-radius: var(--border-radius);
     transition: var(--transition);
+    cursor: pointer;
 }
 
-.use-row:hover .use-img {
+.use-img:hover {
     transform: scale(1.02);
 }
 
@@ -418,11 +474,23 @@ section {
     font-size: 1.1rem;
 }
 
-/* قسم الفوائد */
+/* ==================================================
+   10. قسم الفوائد (Benefits Section)
+   ================================================== */
+.benefits-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+    font-weight: 700;
+}
 .benefits-container {
     display: flex;
     flex-wrap: wrap; 
     justify-content: center;
+    max-width: 800px;
+    margin: 0 auto;
     gap: 15px;
     background-color: var(--card-bg);
     padding: 20px;
@@ -431,18 +499,12 @@ section {
     transition: var(--transition);
     border: 1px solid rgba(141, 110, 99, 0.03);
 }
-
-.benefits-container:hover {
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
-}
-
 .benefits-bubbles {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
 }
-
 .bubble {
     background-color: var(--bg-color);
     padding: 12px 20px;
@@ -454,14 +516,12 @@ section {
     transition: var(--transition);
     cursor: default;
 }
-
 .bubble:hover {
     background-color: var(--primary-color);
     color: #ffffff;
     border-color: var(--primary-color);
     transform: translateY(-3px);
 }
-
 .benefits-img {
     flex: 0.8;
     width: 100%;
@@ -470,9 +530,16 @@ section {
     object-position: center;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+.benefits-img:hover {
+    transform: scale(1.02);
 }
 
-/* --- التذييل --- */
+/* ==================================================
+   11.  التذبيل(footer)
+   ================================================== */
 .footer {
     background-color: var(--card-bg);
     padding: 40px 0 20px;
@@ -480,30 +547,25 @@ section {
     text-align: center;
     margin-top: 60px;
 }
-
 .footer-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 15px;
 }
-
 .footer-logo {
     font-size: 1.8rem;
     font-weight: 800;
     color: var(--primary-color);
 }
-
 .footer-logo span {
     font-weight: 300;
 }
-
 .footer-text {
     font-size: 1rem;
     opacity: 0.8;
     max-width: 600px;
 }
-
 .instagram-link {
     color: var(--text-color);
     transition: var(--transition);
@@ -515,14 +577,12 @@ section {
     border: 1px solid var(--border-color);
     background-color: var(--bg-color);
 }
-
 .instagram-link:hover {
     color: #fff;
     background-color: #e1306c;
     border-color: #e1306c;
     transform: scale(1.1);
 }
-
 .instagram-icon {
     width: 22px;
     height: 22px;
@@ -531,24 +591,24 @@ section {
     fill: none;
 }
 
-.copyright {
-    font-size: 0.85rem;
-    opacity: 0.7;
-    margin-top: 15px;
-    border-top: 1px solid var(--border-color);
-    padding-top: 15px;
-    width: 100%;
-}
-
-/* --- التوافق مع الشاشات الصغيرة --- */
+/* ==================================================
+   12. التوافق مع الشاشات (Media Queries)
+   ================================================== */
 @media (max-width: 768px) {
     html { scroll-padding-top: 120px; }
     section { padding: 130px 0 40px; }
-    .title { font-size: 1.8rem; margin-bottom: 30px; }
-
+    
+    .title, 
+    .definition-title, 
+    .location-title, 
+    .extraction-title, 
+    .uses-title, 
+    .benefits-title { 
+        font-size: 1.8rem; 
+        margin-bottom: 30px; 
+    }
     .navbar { padding: 10px 15px; gap: 10px; flex-wrap: wrap; }
     .nav-logo { font-size: 1.2rem; }
-    
     .nav-links {
         gap: 8px 12px;
         order: 3;
@@ -562,7 +622,6 @@ section {
     .nav-actions {
         order: 2;
     }
-
     .icon-btn {
         width: 36px;
         height: 36px;
@@ -570,15 +629,12 @@ section {
     }
     .hero-title { font-size: 1.8rem; }
     .hero-section { height: 60vh; min-height: 400px; }
-
     .definition-img { height: 220px; }
-    
     .locations-grid {
         grid-template-columns: 1fr;
         max-width: 450px;
         margin: 0 auto;
     }
-
     .extraction-steps { padding: 0 15px; }
     .step-card {
         flex-direction: column;
@@ -606,9 +662,18 @@ section {
     }
 }
 
-/* الشاشات الصغيرة جدًا (الهواتف الذكية) */
+/* ==================================================
+   13. التوافق مع الشاشات (Media Queries)
+   ================================================== */
 @media (max-width: 480px) {
-    .title { font-size: 1.5rem; }
+    .title, 
+    .definition-title, 
+    .location-title, 
+    .extraction-title, 
+    .uses-title, 
+    .benefits-title { 
+        font-size: 1.5rem; 
+    }
     .hero-title { font-size: 1.5rem; }
     .hero-desc { font-size: 1rem; }
     .step-number { width: 40px; height: 40px; min-width: 40px; font-size: 1.2rem; }

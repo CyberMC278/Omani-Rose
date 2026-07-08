@@ -4,17 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="nav-logo">الورد المحمدي العماني</title>
-    <!-- Google Fonts لتجميل الخطوط العربية بشكل احترافي -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <!-- ربط ملف التنسيقات الخارجي الموحد -->
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 
-    <!-- شريط التنقل العلوي -->
+    <!-- Navbar -->
     <header>
         <nav class="navbar">
             <h1 class="nav-logo" data-i18n="nav-logo">الورد المحمدي العماني</h1>
@@ -27,16 +25,12 @@
             </ul>
             
             <div class="nav-actions">
-                <!-- زر تبديل اللغة -->
                 <button id="lang-toggle" class="icon-btn" aria-label="تبديل اللغة">EN</button>
-                
-                <!-- زر تبديل الوضع الليلي -->
                 <button id="theme-toggle" class="icon-btn" aria-label="تبديل الوضع">
-                    <!-- أيقونة القمر تظهر في الوضع المضيء -->
                     <svg class="theme-icon moon-icon" viewBox="0 0 24 24">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <!-- أيقونة الشمس تظهر في الوضع المظلم -->
+  
                     <svg class="theme-icon sun-icon" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="5"></circle>
                         <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -53,6 +47,16 @@
         </nav>
     </header>
 
+        <!-- ===== نافذة عرض الصور (Lightbox) ===== -->
+    <div id="image-overlay" class="overlay">
+        <span class="close-btn" id="close-overlay">&times;</span>
+        <div class="overlay-content-wrapper">
+            <img src="" alt="صورة مكبرة" class="overlay-content" id="enlarged-img">
+            <h3 id="overlay-title" class="overlay-title"></h3>
+            <p id="overlay-desc" class="overlay-desc"></p>
+        </div>
+    </div>
+
     <!-- 1. قسم البداية (Hero Section) -->
     <section id="intro" class="hero-section">
         <div class="hero-overlay"></div>
@@ -67,7 +71,7 @@
     <!-- 1.5. قسم التعريف (Definition Section) -->
     <section id="definition" class="definition-section">
         <div class="container">
-            <h2 class="title" data-i18n="def-title">ما هو الورد المحمدي؟</h2>
+            <h2 class="definition-title" data-i18n="def-title">ما هو الورد المحمدي؟</h2>
             <div class="definition-content">
                 <p class="definition-text" data-i18n="def-text">
                     في أعالي سلسلة جبال الحجر بسلطنة عُمان، وتحديداً في مدرجات "الجبل الأخضر" التي ترتفع لأكثر من 2000 متر عن سطح البحر، تتفتح أزهار <strong>الورد المحمدي العُماني</strong> في شهر أبريل. يتميز هذا الورد بلونه الزهري الجذاب ورائحته العطرية الفواحة التي تعكس برودة الطقس الجبلي ونقاء الهواء، ويُعد من أهم المحاصيل الزراعية والثقافية في المنطقة.
@@ -82,13 +86,12 @@
     <!-- 2. قسم أشهر قرى زراعته (Locations Section) -->
     <section id="locations" class="locations-section">
         <div class="container">
-            <h2 class="title" data-i18n="loc-title">أشهر قرى زراعته</h2>
+            <h2 class="location-title" data-i18n="loc-title">أشهر قرى زراعته</h2>
             <div class="locations-grid">
-                <!-- قرية العين -->
                 <div class="location-card">
                     <img src="images/Screenshot_7.png" alt="قرية العين" class="location-img">
                     <div class="location-body">
-                        <h3 class="location-title" data-i18n="loc-1-title">قرية العين</h3>
+                        <h3 class="location-title2" data-i18n="loc-1-title">قرية العين</h3>
                         <p class="location-desc" data-i18n="loc-1-desc">تشتهر بمدرجاتها الزراعية الخلابة التي تكتسي باللون الوردي في موسم الحصاد.</p>
                     </div>
                 </div>
@@ -96,7 +99,7 @@
                 <div class="location-card">
                     <img src="images/Screenshot_9.png" alt="قرية الشريجة" class="location-img">
                     <div class="location-body">
-                        <h3 class="location-title" data-i18n="loc-2-title">قرية الشريجة</h3>
+                        <h3 class="location-title2" data-i18n="loc-2-title">قرية الشريجة</h3>
                         <p class="location-desc" data-i18n="loc-2-desc">تتميز بكثافة مزارع الورد ومصانع التقطير التقليدية المنتشرة بين أزقتها.</p>
                     </div>
                 </div>
@@ -104,7 +107,7 @@
                 <div class="location-card">
                     <img src="images/Screenshot_6.png" alt="قرية سيق" class="location-img">
                     <div class="location-body">
-                        <h3 class="location-title" data-i18n="loc-3-title">قرية سيق</h3>
+                        <h3 class="location-title2" data-i18n="loc-3-title">قرية سيق</h3>
                         <p class="location-desc" data-i18n="loc-3-desc">واحدة من أبرد مناطق الجبل، وتوفر بيئة مثالية لنمو شجيرات الورد بجودة عالية.</p>
                     </div>
                 </div>
@@ -115,30 +118,26 @@
     <!-- 3. قسم طريقة الاستخلاص (Extraction Section) -->
     <section id="extraction" class="extraction-section">
         <div class="container">
-            <h2 class="title" data-i18n="ext-title">طريقة الاستخلاص (التقطير)</h2>
+            <h2 class="extraction-title" data-i18n="ext-title">طريقة الاستخلاص (التقطير)</h2>
             <div class="extraction-steps">
-                <!-- الخطوة 1 -->
                 <div class="step-card">
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <strong data-i18n="ext-1-title">القطاف الصباحي:</strong> <span data-i18n="ext-1-desc">يتم قطف الورود يدوياً في الصباح الباكر للحفاظ على الزيوت الطيارة.</span>
                     </div>
                 </div>
-                <!-- الخطوة 2 -->
                 <div class="step-card">
                     <div class="step-number">2</div>
                     <div class="step-content">
                         <strong data-i18n="ext-2-title">التجهيز في البرمة:</strong> <span data-i18n="ext-2-desc">توضع الورود في أوانٍ فخارية (البرمة) مع الماء وتُغلق بإحكام.</span>
                     </div>
                 </div>
-                <!-- الخطوة 3 -->
                 <div class="step-card">
                     <div class="step-number">3</div>
                     <div class="step-content">
                         <strong data-i18n="ext-3-title">التبخير والتكثيف:</strong> <span data-i18n="ext-3-desc">يُشعل الحطب تحت البرمة ليتصاعد البخار ويتكثف في وعاء "القرص".</span>
                     </div>
                 </div>
-                <!-- الخطوة 4 -->
                 <div class="step-card">
                     <div class="step-number">4</div>
                     <div class="step-content">
@@ -152,9 +151,8 @@
     <!-- 4. قسم الاستعمالات (Uses Section) -->
     <section id="uses" class="uses-section">
         <div class="container">
-            <h2 class="title" data-i18n="use-title">استعمالاته في الثقافة العُمانية</h2>
+            <h2 class="uses-title" data-i18n="use-title">استعمالاته في الثقافة العُمانية</h2>
             <div class="uses-container">
-                <!-- الاستعمال 1 -->
                 <div class="use-row">
                     <img src="images/Screenshot_10.png" alt="مرش ماء الورد" class="use-img">
                     <div class="use-text">
@@ -162,7 +160,6 @@
                         <p data-i18n="use-1-desc">يُستخدم ماء ورد الجبل الأخضر لرش الضيوف ترحيباً بهم في المناسبات والأعياد كرمز للكرم والأصالة العُمانية.</p>
                     </div>
                 </div>
-                <!-- الاستعمال 2 -->
                 <div class="use-row">
                     <img src="images/Screenshot_1.png" alt="الحلوى العمانية" class="use-img">
                     <div class="use-text">
@@ -170,7 +167,6 @@
                         <p data-i18n="use-2-desc">يُعد ماء الورد الجبلي المكون السري والأساسي الذي يمنح الحلوى العُمانية الشهيرة نكهتها الفريدة والمميزة.</p>
                     </div>
                 </div>
-                <!-- الاستعمال 3 -->
                 <div class="use-row">
                     <img src="images/Screenshot_4.png" alt="القهوة العمانية" class="use-img">
                     <div class="use-text">
@@ -185,7 +181,7 @@
     <!-- 5. قسم الفوائد (Benefits Section) -->
     <section id="benefits" class="benefits-section">
         <div class="container">
-            <h2 class="title" data-i18n="ben-title">الفوائد الصحية لورد الجبل</h2>
+            <h2 class="benefits-title" data-i18n="ben-title">الفوائد الصحية لورد الجبل</h2>
             <div class="benefits-container">
                 <div class="benefits-bubbles">
                     <span class="bubble" data-i18n="ben-1">مهدئ فعال للأعصاب</span>
@@ -204,7 +200,7 @@
     <!-- التذييل الموحد -->
     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-logo" data-i18n="foot-logo">الورد <span>المحمدي</span></div>
+            <div class="footer-logo" data-i18n="foot-logo">الورد المحمدي</div>
             <p class="footer-text" data-i18n="foot-text">ورد الجبل الأخضر: حكاية عطرٍ تعانق أصالة التراث.</p>
             <div class="footer-socials">
                 <a href="https://www.instagram.com/_CyberMC" target="_blank" aria-label="Instagram" class="instagram-link">
@@ -215,14 +211,12 @@
                     </svg>
                 </a>
             </div>
-            <div class="copyright" data-i18n="foot-copy">
-                 موقع الورد المحمدي | جميع الحقوق محفوظة لفريق _CyberMC
-            </div>
         </div>
     </footer>
 
     <!-- ربط ملفات الجافا سكربت الخارجي الموحد -->
-    <script src="JS/translations.js"></script>
-    <script src="JS/script.js"></script>
+    <script src="./JS/translations.js"></script>
+    <script src="./JS/script.js"></script>
+    <script src="./JS/lightbox.js"></script>
 </body>
 </html>
